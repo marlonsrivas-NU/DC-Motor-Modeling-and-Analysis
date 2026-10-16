@@ -12,7 +12,7 @@ void setup() {
 
 void loop() {
   digitalWrite(Led1, HIGH);
-  delay(50);
+  delay(5);
   digitalWrite(Led1, LOW);
   delay(50);
 
