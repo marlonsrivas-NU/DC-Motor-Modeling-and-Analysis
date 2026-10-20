@@ -84,15 +84,17 @@ if (current_rev != prev_rev){
   prev_rev = current_rev; 
 }
   
-
-Serial.println(motorpos_copy);
-Serial.println("");
+//Serial.print("motorpos: ");
+//Serial.println(motorpos_copy);
+//Serial.println("");
 
 //find motor change in angle
 
 float delta_theta = ((float(motorpos_copy)/CPR2)*360); //change in angle in degrees
 
 unsigned long current_ms = millis(); //Current time im ms
+
+//Serial.println(current_ms);
 
 if (current_ms-prev_ms >= interval){ //check every second
 
@@ -105,8 +107,16 @@ if (current_ms-prev_ms >= interval){ //check every second
 
   prev_theta = delta_theta; 
 
+  Serial.print("motorpos: ");
+  Serial.println(motorpos_copy);
+  Serial.print("Angular vel: ");
+  Serial.println(ang_velocity);
+  Serial.println("");
 }
 
+ if (ang_velocity == 0.00) {
+    motorPosition = 0; 
+ }
 
 }
 
