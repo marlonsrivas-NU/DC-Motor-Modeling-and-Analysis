@@ -9,11 +9,21 @@ const int encoderB = 3;
 
 const int CPR = 48;
 const int CPR2 = 24;
+long total_rev = 0;
 
 //Analog pins
 const int potentiometer = A0; 
 
 volatile long motorPosition = 0;
+int prev_rev = 0;
+
+unsigned long prev_ms = 0;
+int interval = 1000; // measure every second 
+
+float ang_velocity = 0; 
+
+float prev_theta = 0;
+float temp_theta = 0;  
 
 
 void updateMotorPosition(){
@@ -67,12 +77,36 @@ noInterrupts();
 long motorpos_copy = motorPosition;
 interrupts();
 
+int current_rev = motorpos_copy / 24;
+
+if (current_rev != prev_rev){
+  total_rev++;
+  prev_rev = current_rev; 
+}
+  
+
 Serial.println(motorpos_copy);
 Serial.println("");
 
 //find motor change in angle
 
 float delta_theta = ((float(motorpos_copy)/CPR2)*360); //change in angle in degrees
+
+unsigned long current_ms = millis(); //Current time im ms
+
+if (current_ms-prev_ms >= interval){ //check every second
+
+  prev_ms = current_ms; 
+
+  temp_theta = delta_theta - prev_theta;
+
+  //check is over 1 second
+  ang_velocity = temp_theta; 
+
+  prev_theta = delta_theta; 
+
+}
+
 
 }
 
