@@ -7,8 +7,7 @@ const int driver_2A_in = 9;  // Pin7 on L293D Channel B input
 const int encoderA = 2;
 const int encoderB = 3;
 
-const int CPR = 48;
-const int CPR2 = 24;
+const float CPR = 8245.92; //using pololu 172:1 and 48 CPR
 long total_rev = 0;
 
 //Analog pins
@@ -18,7 +17,10 @@ volatile long motorPosition = 0;
 int prev_rev = 0;
 
 unsigned long prev_ms = 0;
-int interval = 1000; // measure every second 
+int interval = 10; // measure every 10 ms 
+float delta_time = 0; 
+int motor_direction = 1;
+int initial_motor_direction = 1;
 
 float ang_velocity = 0; 
 
@@ -26,17 +28,22 @@ float prev_theta = 0;
 float temp_theta = 0;  
 
 
-void updateMotorPosition(){
+void updateMotorPositionA(){
   if(digitalRead(encoderA) != digitalRead(encoderB)){
-
     motorPosition++;
-
   }else{
-
     motorPosition--;
-
   }
 }
+
+void updateMotorPositionB(){
+  if(digitalRead(encoderA) != digitalRead(encoderB)){
+    motorPosition--;
+  }else{
+    motorPosition++;
+  }
+}
+
 
 void setup() {
   
@@ -51,11 +58,12 @@ void setup() {
 
   pinMode(potentiometer, INPUT);
   
-  attachInterrupt(digitalPinToInterrupt(encoderA), updateMotorPosition, CHANGE);
+  attachInterrupt(digitalPinToInterrupt(encoderA), updateMotorPositionA, CHANGE);
+  attachInterrupt(digitalPinToInterrupt(encoderB), updateMotorPositionB, CHANGE);
 
 }
 
-int enable = 1;
+int enable   = 1;
 int driver1A = 1;
 int driver2A = 0;
 
@@ -72,39 +80,27 @@ int encA = digitalRead(encoderA);
 int encB = digitalRead(encoderB);
 
 enable = potentiometer_pwm; 
-
 noInterrupts();
 long motorpos_copy = motorPosition;
 interrupts();
 
-int current_rev = motorpos_copy / 24;
+int current_rev = motorpos_copy / CPR;
 
 if (current_rev != prev_rev){
-  total_rev++;
-  prev_rev = current_rev; 
+      total_rev++;
+      prev_rev = current_rev;
 }
-  
-//Serial.print("motorpos: ");
-//Serial.println(motorpos_copy);
-//Serial.println("");
 
 //find motor change in angle
-
-float delta_theta = ((float(motorpos_copy)/CPR2)*360); //change in angle in degrees
-
+float delta_theta = ((float(motorpos_copy)/CPR)*360); // gearbox shaft displacement
 unsigned long current_ms = millis(); //Current time im ms
 
-//Serial.println(current_ms);
+if (current_ms-prev_ms >= interval){ //check every 0.01 seconds
 
-if (current_ms-prev_ms >= interval){ //check every second
-
+  delta_time = float(current_ms - prev_ms)/1000; //convert ms to seconds 
   prev_ms = current_ms; 
-
-  temp_theta = delta_theta - prev_theta;
-
-  //check is over 1 second
-  ang_velocity = temp_theta; 
-
+  temp_theta = delta_theta - prev_theta; 
+  ang_velocity = (60*temp_theta)/(delta_time*360); //check is over 0.01 second and converting to RPM
   prev_theta = delta_theta; 
 
   Serial.print("motorpos: ");
@@ -114,19 +110,17 @@ if (current_ms-prev_ms >= interval){ //check every second
   Serial.println("");
 }
 
+  //safely reset angular velocity if motor stopped
  if (ang_velocity == 0.00) {
-    motorPosition = 0; 
+    noInterrupts();
+    motorPosition = 0;
+    interrupts();
+
+    delta_theta = 0;
+    prev_theta = 0; 
+    ang_velocity = 0.00;
  }
 
 }
 
-
-//Serial.print("velocity: ");
-//Serial.println(enable);
-
-//Read Motor Encoders
-//Serial.print("Reading Encoder A: ");
-//Serial.println(encA);
-//Serial.print("Reading Encoder B: ");
-//Serial.println(encB);
 
