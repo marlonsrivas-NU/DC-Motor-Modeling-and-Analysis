@@ -27,6 +27,10 @@ float ang_velocity = 0;
 float prev_theta = 0;
 float temp_theta = 0;  
 
+float time = 0;
+
+int stop = 0; 
+
 
 void updateMotorPositionA(){
   if(digitalRead(encoderA) != digitalRead(encoderB)){
@@ -61,17 +65,23 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(encoderA), updateMotorPositionA, CHANGE);
   attachInterrupt(digitalPinToInterrupt(encoderB), updateMotorPositionB, CHANGE);
 
+
+  int enable   = 1;
+  int driver1A = 1;
+  int driver2A = 0;
+
+  digitalWrite(driver_1A_in,driver1A);
+  digitalWrite(driver_2A_in,driver2A);
+
+  analogWrite(channels_en,0);
+  delay(3000);
+  analogWrite(channels_en,128);
 }
 
-int enable   = 1;
-int driver1A = 1;
-int driver2A = 0;
 
 void loop() {
 
-analogWrite(channels_en,enable);
-digitalWrite(driver_1A_in,driver1A);
-digitalWrite(driver_2A_in,driver2A);
+//analogWrite(channels_en,enable);
 
 int value = analogRead(potentiometer);
 int potentiometer_pwm = map(value, 0, 1023, 0, 255);
@@ -79,7 +89,9 @@ int potentiometer_pwm = map(value, 0, 1023, 0, 255);
 int encA = digitalRead(encoderA);
 int encB = digitalRead(encoderB);
 
-enable = potentiometer_pwm; 
+//enable = potentiometer_pwm; 
+ 
+
 noInterrupts();
 long motorpos_copy = motorPosition;
 interrupts();
@@ -95,14 +107,18 @@ if (current_rev != prev_rev){
 float delta_theta = ((float(motorpos_copy)/CPR)*360); // gearbox shaft displacement
 unsigned long current_ms = millis(); //Current time im ms
 
-if (current_ms-prev_ms >= interval){ //check every 0.01 seconds
+if (current_ms-prev_ms >= interval && stop == 0){ //check every 0.01 seconds
 
+  
   delta_time = float(current_ms - prev_ms)/1000; //convert ms to seconds 
   prev_ms = current_ms; 
   temp_theta = delta_theta - prev_theta; 
   ang_velocity = (60*temp_theta)/(delta_time*360); //check is over 0.01 second and converting to RPM
   prev_theta = delta_theta; 
 
+  time = time + delta_time; 
+  Serial.print("Current time: ");
+  Serial.println(time); //time in seconds
   Serial.print("motorpos: ");
   Serial.println(motorpos_copy);
   Serial.print("Angular vel: ");
@@ -119,6 +135,10 @@ if (current_ms-prev_ms >= interval){ //check every 0.01 seconds
     delta_theta = 0;
     prev_theta = 0; 
     ang_velocity = 0.00;
+ }
+
+ if(ang_velocity > 21.00){
+    stop = 1; 
  }
 
 }
