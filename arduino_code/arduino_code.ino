@@ -33,6 +33,7 @@ int stop = 0;
 
 
 void updateMotorPositionA(){
+  
   if(digitalRead(encoderA) != digitalRead(encoderB)){
     motorPosition++;
   }else{
@@ -67,15 +68,9 @@ void setup() {
 
 
   int enable   = 1;
-  int driver1A = 1;
-  int driver2A = 0;
+  //int driver1A = 1;
+  //int driver2A = 0;
 
-  digitalWrite(driver_1A_in,driver1A);
-  digitalWrite(driver_2A_in,driver2A);
-
-  analogWrite(channels_en,0);
-  delay(3000);
-  analogWrite(channels_en,128);
 }
 
 
@@ -89,8 +84,30 @@ int potentiometer_pwm = map(value, 0, 1023, 0, 255);
 int encA = digitalRead(encoderA);
 int encB = digitalRead(encoderB);
 
-//enable = potentiometer_pwm; 
- 
+
+
+int enable = potentiometer_pwm; 
+analogWrite(channels_en,128);
+Serial.print("Potentiometer value: ");
+Serial.println(enable);
+
+if (enable < 128)
+{ 
+  Serial.println("Left");
+  int driver1A = 1;
+  int driver2A = 0;
+  digitalWrite(driver_1A_in,driver1A);
+  digitalWrite(driver_2A_in,driver2A);
+
+}else{
+
+  Serial.println("Right");
+  int driver1A = 0;
+  int driver2A = 1;
+  digitalWrite(driver_1A_in,driver1A);
+  digitalWrite(driver_2A_in,driver2A);
+}
+
 
 noInterrupts();
 long motorpos_copy = motorPosition;
@@ -108,8 +125,6 @@ float delta_theta = ((float(motorpos_copy)/CPR)*360); // gearbox shaft displacem
 unsigned long current_ms = millis(); //Current time im ms
 
 if (current_ms-prev_ms >= interval && stop == 0){ //check every 0.01 seconds
-
-  
   delta_time = float(current_ms - prev_ms)/1000; //convert ms to seconds 
   prev_ms = current_ms; 
   temp_theta = delta_theta - prev_theta; 
