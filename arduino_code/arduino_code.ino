@@ -33,7 +33,7 @@ int stop = 0;
 
 
 void updateMotorPositionA(){
-  
+
   if(digitalRead(encoderA) != digitalRead(encoderB)){
     motorPosition++;
   }else{
@@ -125,6 +125,7 @@ float delta_theta = ((float(motorpos_copy)/CPR)*360); // gearbox shaft displacem
 unsigned long current_ms = millis(); //Current time im ms
 
 if (current_ms-prev_ms >= interval && stop == 0){ //check every 0.01 seconds
+
   delta_time = float(current_ms - prev_ms)/1000; //convert ms to seconds 
   prev_ms = current_ms; 
   temp_theta = delta_theta - prev_theta; 
