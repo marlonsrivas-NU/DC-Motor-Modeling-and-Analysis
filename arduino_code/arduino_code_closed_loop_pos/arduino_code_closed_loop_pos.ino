@@ -1,3 +1,5 @@
+#include <Arduino.h>
+
 //Digital Pins
 const int channels_en = 11; // Pin1 on L293D
 
@@ -30,6 +32,8 @@ float temp_theta = 0;
 float time = 0;
 
 int stop = 0; 
+
+const float kp = 8.0f;  
 
 
 void updateMotorPositionA(){
@@ -66,10 +70,8 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(encoderA), updateMotorPositionA, CHANGE);
   attachInterrupt(digitalPinToInterrupt(encoderB), updateMotorPositionB, CHANGE);
 
-
-  int enable   = 1;
-  //int driver1A = 1;
-  //int driver2A = 0;
+  // Start the motor with PWM disabled
+  analogWrite(channels_en,0);
 
 }
 
@@ -80,84 +82,61 @@ void loop() {
 
 //potentiometer input
 int value = analogRead(potentiometer);
-int potentiometer_pwm = map(value, 0, 1023, 0, 255);
+float pos_ref = (360.0f/1023.0f)*value;
 
-//Encoder readings
-int encA = digitalRead(encoderA);
-int encB = digitalRead(encoderB);
+noInterrupts();
+long motorpos_copy = motorPosition;
+interrupts();
 
 
 
-int enable = potentiometer_pwm; 
-analogWrite(channels_en,128);
-Serial.print("Potentiometer value: ");
-Serial.println(enable);
+float pos_actual = float(motorpos_copy * (360.0f/CPR));
 
-if (enable < 128)
-{ 
-  Serial.println("Left");
+float pos_error = pos_ref - pos_actual;
+
+float control_signal = pos_error * kp;
+
+if ( control_signal > 0){ 
+  //Serial.println("Left");
   int driver1A = 1;
   int driver2A = 0;
   digitalWrite(driver_1A_in,driver1A);
   digitalWrite(driver_2A_in,driver2A);
-
 }else{
-
-  Serial.println("Right");
+  //Serial.println("Right");
   int driver1A = 0;
   int driver2A = 1;
   digitalWrite(driver_1A_in,driver1A);
   digitalWrite(driver_2A_in,driver2A);
 }
 
+int pwm = constrain((int)fabs(control_signal),0,255); 
 
-noInterrupts();
-long motorpos_copy = motorPosition;
-interrupts();
+if (fabs(pos_error) < 5.0f){
 
-int current_rev = motorpos_copy / CPR;
+  pwm = 0; 
 
-if (current_rev != prev_rev){
-      total_rev++;
-      prev_rev = current_rev;
 }
 
-//find motor change in angle
-float delta_theta = ((float(motorpos_copy)/CPR)*360); // gearbox shaft displacement
-unsigned long current_ms = millis(); //Current time im ms
+// move the motor with PWM
+analogWrite(channels_en,pwm);
 
-if (current_ms-prev_ms >= interval && stop == 0){ //check every 0.01 seconds
 
-  delta_time = float(current_ms - prev_ms)/1000; //convert ms to seconds 
-  prev_ms = current_ms; 
-  temp_theta = delta_theta - prev_theta; 
-  ang_velocity = (60*temp_theta)/(delta_time*360); //check is over 0.01 second and converting to RPM
-  prev_theta = delta_theta; 
 
-  time = time + delta_time; 
-  Serial.print("Current time: ");
-  Serial.println(time); //time in seconds
-  Serial.print("motorpos: ");
-  Serial.println(motorpos_copy);
-  Serial.print("Angular vel: ");
-  Serial.println(ang_velocity);
-  Serial.println("");
-}
+Serial.print("Target: ");
+Serial.print(pos_ref);
 
-  //safely reset angular velocity if motor stopped
- if (ang_velocity == 0.00) {
-    noInterrupts();
-    motorPosition = 0;
-    interrupts();
+Serial.print(" | Actual: ");
+Serial.print(pos_actual);
 
-    delta_theta = 0;
-    prev_theta = 0; 
-    ang_velocity = 0.00;
- }
+Serial.print(" | Error: ");
+Serial.print(pos_error);
 
- if(ang_velocity > 21.00){
-    stop = 1; 
- }
+Serial.print(" | PWM: ");
+Serial.println(pwm);
+
+
+delay(10);
 
 }
 
