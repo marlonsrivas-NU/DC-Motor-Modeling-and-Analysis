@@ -1,2 +1,7 @@
 .DS_Store
 **/.DS_Store
+
+.eep
+.elf
+.hex
+.slxc
