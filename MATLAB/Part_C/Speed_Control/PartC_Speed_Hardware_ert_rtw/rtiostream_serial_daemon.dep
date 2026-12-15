@@ -1,0 +1,53 @@
+rtiostream_serial_daemon.o: \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/src/rtiostream_serial_daemon.cpp \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Arduino.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/binary.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/WCharacter.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/WString.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/HardwareSerial.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Stream.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Print.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Printable.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/USBAPI.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Arduino.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/variants/standard/pins_arduino.h \
+ /Users/jovie/Desktop/NU/Mechatronics-Project/MATLAB/Part_C/Speed_Control/PartC_Speed_Hardware_ert_rtw/MW_target_hardware_resources.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/scheduler/include/arduinoAVRScheduler.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/include/io_wrappers.h \
+ /Users/jovie/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/include/peripheralIncludes.h \
+ /Users/jovie/Desktop/NU/Mechatronics-Project/MATLAB/Part_C/Speed_Control/PartC_Speed_Hardware_ert_rtw/rtwtypes.h \
+ /Applications/MATLAB_R2026b.app/toolbox/coder/rtiostream/src/rtiostream.h
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Arduino.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/binary.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/WCharacter.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/WString.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/HardwareSerial.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Stream.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Print.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Printable.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/USBAPI.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Arduino.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/variants/standard/pins_arduino.h:
+
+/Users/jovie/Desktop/NU/Mechatronics-Project/MATLAB/Part_C/Speed_Control/PartC_Speed_Hardware_ert_rtw/MW_target_hardware_resources.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/scheduler/include/arduinoAVRScheduler.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/include/io_wrappers.h:
+
+/Users/jovie/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/include/peripheralIncludes.h:
+
+/Users/jovie/Desktop/NU/Mechatronics-Project/MATLAB/Part_C/Speed_Control/PartC_Speed_Hardware_ert_rtw/rtwtypes.h:
+
+/Applications/MATLAB_R2026b.app/toolbox/coder/rtiostream/src/rtiostream.h:
