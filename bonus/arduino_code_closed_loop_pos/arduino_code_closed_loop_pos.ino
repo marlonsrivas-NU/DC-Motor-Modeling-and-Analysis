@@ -1,8 +1,6 @@
 #include <Arduino.h>
-
 //Digital Pins
 const int channels_en = 11; // Pin1 on L293D
-
 const int driver_1A_in = 10;  // Pin2 on L293D Channel A input
 const int driver_2A_in = 9;  // Pin7 on L293D Channel B input
 
@@ -139,5 +137,3 @@ Serial.println(pwm);
 delay(10);
 
 }
-
-
